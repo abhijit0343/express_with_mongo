@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Chats</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <h1>All Chats</h1>
+    <a href="/chats/new" class="add-btn">Add New Chat</a>
+    <div class="chat-container">
+        <% for(let chat of chats) { %>
+            <div class="chat-card">
+                <div class="chat-header">
+                    <div class="participants">
+                        <span class="from">
+                            <%= chat.from %>
+                        </span>
+                        <span class="to">→ <%= chat.to %></span>
+                    </div>
+                </div>
+                <p class="msg-content">
+                    <%= chat.msg %>
+                </p>
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <a href="/chats/<%= chat._id %>/edit"
+                        style="text-decoration: none; font-size: 0.85rem; font-weight: 700; color: #10b981; padding: 6px 12px; border: 1.5px solid #10b981; border-radius: 8px; transition: all 0.2s;">Edit</a>
+
+                    <form action="/chats/<%= chat._id %>?_method=DELETE" method="POST"
+                        style="padding: 0; background: transparent; box-shadow: none; width: auto; display: inline;">
+                        <button
+                            style="background: transparent; border: 1.5px solid #ef4444; color: #ef4444; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">Delete</button>
+                    </form>
+                </div>
+
+                <span class="timestamp">
+                    <%= chat.created_at.toLocaleString() %>
+                </span>
+            </div>
+            <% } %>
+    </div>
+</body>
+
+</html>

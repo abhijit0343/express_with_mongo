@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Chat | WhatsApp</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <h1>Create New Chat</h1>
+    <form action="/chats" method="POST">
+        <input type="text" name="from" placeholder="Sender Name" required>
+        <input type="text" name="to" placeholder="Receiver Name" required>
+        <textarea name="msg" placeholder="Write your message here..." rows="4" required></textarea>
+        <button type="submit" class="submit-btn">Send Message</button>
+    </form>
+    <a href="/chats" class="add-btn" style="margin-top: 20px; background: #64748b;">Back to Chats</a>
+</body>
+
+</html>
